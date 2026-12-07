@@ -1,0 +1,74 @@
+{
+ "contracts": [
+  {
+   "address": "0xcCed552aB32A2e7Cbe6c35a9f337022f5c19caaA",
+   "deploy_tx": "0xfd04f016e8826d11d995e45550a889c4ebdd8470bcc7ea96c27b42af786c4a6f",
+   "explorer": "https://explorer-studio.genlayer.com/address/0xcCed552aB32A2e7Cbe6c35a9f337022f5c19caaA",
+   "label": "Contract 1 (original submission)"
+  },
+  {
+   "address": "0x1E699C99D56CD45179baE88cc658f4604aA8AFEE",
+   "deploy_tx": "0xc7692ad207f1cbc6b710e249d21cc9e2f7b711ce585281c3066f9ed5581260f9",
+   "explorer": "https://explorer-studio.genlayer.com/address/0x1E699C99D56CD45179baE88cc658f4604aA8AFEE",
+   "label": "Contract 2 (v2 demo deployment, 2026-12-07)"
+  }
+ ],
+ "escrows": [
+  {
+   "amount_gen": "0.05",
+   "buyer_share_bp": 10000,
+   "contract": "0xcCed552aB32A2e7Cbe6c35a9f337022f5c19caaA",
+   "final": "buyer credit 0, contract_balance 0 (read_contract verified)",
+   "id": "1",
+   "state": "DECIDED",
+   "title": "Logo design delivery dispute",
+   "txs": {
+    "adjudicate": "0x2c45f54100c4a82c321d16bc3a74ca5de2d3c65326f495c9a35e64d0120ef19a",
+    "create": "0xc38d559de453d08a9fe323eee139e34471b350f21468dd9b4fdec76e4c88a479",
+    "evidence": "0x3a031b5ec855c8420b27ebca1893298b7165e5e2029dfd6dbe6acfff493fc133",
+    "withdraw": "0xce149c9aa7f39b071b8512dfe10d11bf1fe65d47105bced9c75ce878b1f6b2a3"
+   },
+   "verdict": "BUYER",
+   "verdict_reason": "Seller filed no evidence; buyer non-delivery claim upheld."
+  },
+  {
+   "amount_gen": "0.05",
+   "buyer_share_bp": 10000,
+   "contract": "0xcCed552aB32A2e7Cbe6c35a9f337022f5c19caaA",
+   "final": "buyer credit 0, contract_balance 0 (read_contract verified 2026-12-07)",
+   "id": "2",
+   "state": "DECIDED",
+   "title": "Logo design delivery dispute (v2 demo run)",
+   "txs": {
+    "adjudicate": "0xfecc45d447dc159c5e937116fdc0d9292c0c82d2b8c10747ca6f9346f7077a74",
+    "create": "0xfcfc4a6c609c5e906a10fc5d74f38a23e4c785bfd4467c61deeaa86aacd64e93",
+    "evidence": "0x619834f8ac0f717823fe7f235b5951cadb45911f6ef80f579f6bda3379ca6909",
+    "withdraw": "0x894ad15e731f05c12801f2e83a90dbec58f73f079e312b918fe81694d3568c8b"
+   },
+   "verdict": "BUYER",
+   "verdict_reason": "The seller failed to provide the required files and notification within the 3-day deadline, and filed no claim or evidence in their defense."
+  },
+  {
+   "amount_gen": "0.05",
+   "buyer_share_bp": 10000,
+   "contract": "0x1E699C99D56CD45179baE88cc658f4604aA8AFEE",
+   "final": "buyer credit 0, contract_balance 0 (read_contract verified 2026-12-07)",
+   "id": "1 (contract 2)",
+   "state": "DECIDED",
+   "title": "Logo design delivery dispute (contract 2 demo)",
+   "txs": {
+    "adjudicate": "0x06496abac799127be17dee25195e06133a00194deda8947e77d94e4006647005",
+    "create": "0x1ba01e7d34d4737b7624f14adab39527a3600701207ca903de3c0accc0ee866f",
+    "evidence": "0xd05413b6d1f0633ab27537cc510c41acea667865919e8c5438a8c79c317b9505",
+    "withdraw": "0x8e99905a1f2cc1823a6ec071df7d3f05089fef6851a586e1a45b900030c69b98"
+   },
+   "verdict": "BUYER",
+   "verdict_reason": "The TERMS required posting both the PNG and the editable source file at the agreed link and notifying the buyer within 3 days. The buyer's evidence shows the link stayed empty and the seller went silent after day 1. The seller filed no claim or evidence to contest this, so the seller failed to deliver and the buyer is refunded in full."
+  }
+ ],
+ "github": "https://github.com/bearbaba/claimcheck-escrow",
+ "network": "GenLayer Studionet (testnet)",
+ "note": "Recorded on-chain demo data. Every hash below is a real Studionet transaction.",
+ "project": "ClaimCheck Escrow \u2014 AI-Adjudicated Testnet Escrow",
+ "tests": "33/33 unit tests pass; genvm-lint check pass (10 methods)"
+}

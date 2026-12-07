@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimCheck Escrow — AI-Adjudicated Testnet Escrow</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1426;color:#e8eefc;margin:0;padding:24px;max-width:960px;margin-inline:auto}
+  header{display:flex;gap:16px;align-items:center}
+  header img{width:84px;height:84px;border-radius:16px}
+  h1{font-size:28px;margin:0}
+  .sub{color:#9db8e8}
+  .card{background:#141f3d;border:1px solid #26376b;border-radius:14px;padding:18px;margin:16px 0}
+  .badge{display:inline-block;background:#1d5c38;color:#b9ffd2;border-radius:999px;padding:2px 10px;font-size:13px}
+  code{word-break:break-all;color:#ffd678}
+  a{color:#8cc8ff}
+  .step{margin:8px 0}
+  .tx{font-size:14px;margin:4px 0}
+  footer{color:#8fa3cc;font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="ClaimCheck logo">
+  <div>
+    <h1>ClaimCheck Escrow</h1>
+    <div class="sub">AI-adjudicated escrow on GenLayer Studionet — disputes settled with evidence, not just signatures.</div>
+  </div>
+</header>
+
+<div class="card">
+  <h2>How it works</h2>
+  <div class="step"><strong>1. Lock funds:</strong> the buyer locks test GEN against written terms.</div>
+  <div class="step"><strong>2. File evidence:</strong> each side files one claim with evidence before the deadline.</div>
+  <div class="step"><strong>3. Validator verdict:</strong> GenLayer validator LLMs judge the evidence against the terms and return BUYER, SELLER, or SPLIT with a basis-point share and a cited reason.</div>
+  <div class="step"><strong>4. Deterministic payout:</strong> pull-payment credits conserve the escrow total to the wei; withdrawal zeroes the credit before transfer.</div>
+  <div class="step"><strong>5. Verify on-chain:</strong> every step below links to a real Studionet transaction.</div>
+</div>
+
+<div id="contracts"></div>
+<div id="escrows"></div>
+
+<div class="card">
+  <h2>Verification</h2>
+  <p id="tests"></p>
+  <p>Code, tests and transcripts: <a id="gh" href="#">GitHub</a></p>
+  <p>Honest scope: testnet demonstration, not audited. The on-chain demos are single-sided (the seller is a non-signing address that filed no evidence); the contested two-wallet path is covered by the unit tests and local simulation in the repository.</p>
+</div>
+
+<footer>Recorded Studionet demo data — hashes are real transactions. This page is a static demo viewer for the ClaimCheck Builder submission.</footer>
+
+<script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+  document.getElementById('tests').textContent = d.tests;
+  const gh=document.getElementById('gh'); gh.href=d.github; gh.textContent=d.github;
+  document.getElementById('contracts').innerHTML = d.contracts.map(c=>`
+    <div class="card"><h2>${c.label}</h2>
+    <div>Address: <code>${c.address}</code></div>
+    <div class="tx">Deploy tx: <a href="https://explorer-studio.genlayer.com/tx/${c.deploy_tx}"><code>${c.deploy_tx}</code></a></div>
+    <div class="tx"><a href="${c.explorer}">Open in Studio Explorer</a></div></div>`).join('');
+  document.getElementById('escrows').innerHTML = d.escrows.map(e=>`
+    <div class="card"><h2>Escrow #${e.id} — ${e.title} <span class="badge">${e.state}</span></h2>
+    <div>Amount: ${e.amount_gen} GEN · Verdict: <strong>${e.verdict}</strong> · Buyer share: ${e.buyer_share_bp} bp</div>
+    <p>“${e.verdict_reason}”</p>
+    ${Object.entries(e.txs).map(([k,v])=>`<div class="tx">${k}: <a href="https://explorer-studio.genlayer.com/tx/${v}"><code>${v}</code></a></div>`).join('')}
+    <div class="tx">Final state: ${e.final}</div></div>`).join('');
+});
+</script>
+</body>
+</html>
