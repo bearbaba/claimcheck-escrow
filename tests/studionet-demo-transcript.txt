@@ -1,0 +1,41 @@
+escrow_count before: 0
+contract_balance before: 0
+[1] buyer creates escrow 0.05 GEN, 180s evidence window
+  tx 0xc38d559de453d08a9fe323eee139e34471b350f21468dd9b4fdec76e4c88a479
+  explorer https://explorer-studio.genlayer.com/tx/0xc38d559de453d08a9fe323eee139e34471b350f21468dd9b4fdec76e4c88a479
+  escrow id: 1
+[2] buyer submits non-delivery evidence
+  tx 0x3a031b5ec855c8420b27ebca1893298b7165e5e2029dfd6dbe6acfff493fc133
+  explorer https://explorer-studio.genlayer.com/tx/0x3a031b5ec855c8420b27ebca1893298b7165e5e2029dfd6dbe6acfff493fc133
+[3] waiting 200s for the evidence deadline
+[4] adjudicate (validator LLM consensus)
+  tx 0x2c45f54100c4a82c321d16bc3a74ca5de2d3c65326f495c9a35e64d0120ef19a
+  explorer https://explorer-studio.genlayer.com/tx/0x2c45f54100c4a82c321d16bc3a74ca5de2d3c65326f495c9a35e64d0120ef19a
+  escrow: {
+  "amount_wei": "50000000000000000",
+  "buyer": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "buyer_claim": "The 3-day deadline passed and I received no files and no message.",
+  "buyer_share_bp": 10000,
+  "buyer_submitted": true,
+  "buyer_url": "",
+  "created_at": 1796612315,
+  "evidence_deadline": 1796612495,
+  "id": "1",
+  "seller": "0x000000000000000000000000000000000000dEaD",
+  "seller_claim": "",
+  "seller_submitted": false,
+  "seller_url": "",
+  "state": "DECIDED",
+  "terms": "Seller delivers a logo PNG (1024x1024) and the editable source file within 3 days of funding. Delivery means posting both files at the agreed link and notifying the buyer.",
+  "title": "Logo design delivery dispute",
+  "verdict": "BUYER",
+  "verdict_reason": "The seller promised to deliver both a logo PNG and editable source file within 3 days and to notify the buyer; the buyer submitted evidence that no files were posted and no notification was sent, and the seller filed no claim or evidence to refute this, so the seller failed the TERMS."
+}
+[5] withdraw buyer credit if any
+  buyer credit wei: 50000000000000000
+  tx 0xce149c9aa7f39b071b8512dfe10d11bf1fe65d47105bced9c75ce878b1f6b2a3
+  explorer https://explorer-studio.genlayer.com/tx/0xce149c9aa7f39b071b8512dfe10d11bf1fe65d47105bced9c75ce878b1f6b2a3
+[6] final state
+  escrow: {"amount_wei": "50000000000000000", "buyer": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0", "buyer_claim": "The 3-day deadline passed and I received no files and no message.", "buyer_share_bp": 10000, "buyer_submitted": true, "buyer_url": "", "created_at": 1796612315, "evidence_deadline": 1796612495, "id": "1", "seller": "0x000000000000000000000000000000000000dEaD", "seller_claim": "", "seller_submitted": false, "seller_url": "", "state": "DECIDED", "terms": "Seller delivers a logo PNG (1024x1024) and the editable source file within 3 days of funding. Delivery means posting both files at the agreed link and notifying the buyer.", "title": "Logo design delivery dispute", "verdict": "BUYER", "verdict_reason": "The seller promised to deliver both a logo PNG and editable source file within 3 days and to notify the buyer; the buyer submitted evidence that no files were posted and no notification was sent, and the seller filed no claim or evidence to refute this, so the seller failed the TERMS."}
+  buyer credit wei: 0
+  contract_balance: 50000000000000000

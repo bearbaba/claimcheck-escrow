@@ -1,0 +1,26 @@
+ClaimCheck Escrow — local demo simulation (stub GenVM, scripted LLM)
+========================================================================
+
+[1] Buyer creates escrow: 0.05 GEN for a logo design
+    escrow id=1, contract balance=50000000000000000 wei
+
+[2] Buyer files a non-delivery claim
+    state=OPEN
+
+[3] Seller files a delivery claim with an evidence URL
+    state=DISPUTED
+
+[4] Adjudication: leader + validator LLMs judge independently
+    agreed verdict: {"buyer_share_bp": 0, "reason": "The delivery receipt lists both required files on day 2, inside the 3-day window, matching the terms.", "verdict": "SELLER"}
+
+[5] Withdrawals from the pull-payment ledger
+    buyer credit: 0 wei
+    seller credit: 50000000000000000 wei
+    seller withdrew 50000000000000000 wei
+
+[6] Final on-chain state
+    {"amount_wei": "50000000000000000", "buyer": "0x1111111111111111111111111111111111111111", "buyer_claim": "The deadline passed and I received no files and no message.", "buyer_share_bp": 0, "buyer_submitted": true, "buyer_url": "", "created_at": 1800000000, "evidence_deadline": 1800000600, "id": "1", "seller": "0x2222222222222222222222222222222222222222", "seller_claim": "I delivered both files on day 2 and notified the buyer.", "seller_submitted": true, "seller_url": "https://example.com/delivery-receipt", "state": "DECIDED", "terms": "Seller delivers a logo PNG (1024x1024) and the editable source file within 3 days of funding. Delivery means posting both files at the agreed link and notifying the buyer.", "title": "Logo design for Bear Crypto", "verdict": "SELLER", "verdict_reason": "The delivery receipt lists both required files on day 2, inside the 3-day window, matching the terms."}
+    contract balance: 0 wei
+    transfers emitted: [('0x2222222222222222222222222222222222222222', 50000000000000000)]
+
+Demo simulation OK: funds conserved, escrow settled, balance zero.
